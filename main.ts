@@ -626,12 +626,15 @@ function parsePuzzle(text: string): Puzzle {
   return { width: width!, height: height!, rows, cols };
 }
 
-/** Work budget for one puzzle, by size: larger grids get more search work. */
+/** Work budget for one puzzle, by size: larger grids get more search work.
+ * Large grids (60-70 a side) get 6,000,000 units: measured on local sets, a
+ * 63x66 puzzle solves at ~4.05M units, just above the old 4M cap, while the
+ * whole set still runs in ~15s locally, far under the 60s wall. */
 function puzzleBudget(puzzle: Puzzle): number {
   const cells = puzzle.width * puzzle.height;
   if (cells <= 900) return 400_000 + 900 * cells;
   if (cells <= 2500) return 1_500_000 + 2500 * cells;
-  return 4_000_000;
+  return 6_000_000;
 }
 
 // ---- driver: answer every instance of the set in one run. ----
